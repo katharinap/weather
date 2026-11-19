@@ -33,7 +33,8 @@ fun getWeatherIconRes(icon: String?): Int {
 @StringRes
 fun WeatherCondition.toNameStringRes(): Int {
     return when (this) {
-        WeatherCondition.SUNNY, WeatherCondition.CLEAR_DAY, WeatherCondition.CLEAR_NIGHT -> R.string.condition_sunny
+        WeatherCondition.SUNNY, WeatherCondition.CLEAR_DAY -> R.string.condition_sunny
+        WeatherCondition.CLEAR_NIGHT -> R.string.condition_clear_night
         WeatherCondition.PARTLY_CLOUDY, WeatherCondition.PARTLY_CLOUDY_DAY, WeatherCondition.PARTLY_CLOUDY_NIGHT -> R.string.condition_partly_cloudy
         WeatherCondition.CLOUDY -> R.string.condition_cloudy
         WeatherCondition.RAIN -> R.string.condition_rain
