@@ -1,6 +1,5 @@
 package com.katharina.weather.ui.widget
 
-import android.annotation.SuppressLint
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
@@ -8,6 +7,7 @@ import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.GlanceTheme
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.action.actionStartActivity
@@ -20,7 +20,6 @@ import androidx.glance.layout.*
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
 import com.katharina.weather.MainActivity
 import com.katharina.weather.R
 import com.katharina.weather.data.local.LocationDataStore
@@ -75,23 +74,21 @@ class ForecastWidget : GlanceAppWidget() {
         val upcomingList = forecastList.upcoming(now, 7)
 
         provideContent {
-            WidgetContent(
-                placeName = place?.name ?: "Weather",
-                hours = upcomingList
-            )
+            GlanceTheme {
+                WidgetContent(
+                    placeName = place?.name ?: "Weather",
+                    hours = upcomingList
+                )
+            }
         }
     }
 }
 
-@SuppressLint("RestrictedApi")
 @Composable
 private fun WidgetContent(
     placeName: String,
     hours: List<HourlyForecast>
 ) {
-    val textPrimary = ColorProvider(R.color.widget_text_primary)
-    val textSecondary = ColorProvider(R.color.widget_text_secondary)
-
     Column(
         modifier = GlanceModifier
             .fillMaxWidth()
@@ -109,7 +106,7 @@ private fun WidgetContent(
             style = TextStyle(
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Medium,
-                color = textSecondary
+                color = GlanceTheme.colors.onSurfaceVariant
             ),
             modifier = GlanceModifier.padding(bottom = 2.dp)
         )
@@ -120,7 +117,7 @@ private fun WidgetContent(
                 text = "No forecast data",
                 style = TextStyle(
                     fontSize = 12.sp,
-                    color = textSecondary
+                    color = GlanceTheme.colors.onSurfaceVariant
                 )
             )
         } else {
@@ -144,13 +141,13 @@ private fun WidgetContent(
                             text = timeLabel,
                             style = TextStyle(
                                 fontSize = 10.sp,
-                                color = textSecondary
+                                color = GlanceTheme.colors.onSurfaceVariant
                             )
                         )
                         Image(
                             provider = ImageProvider(iconRes),
                             contentDescription = null,
-                            colorFilter = ColorFilter.tint(textPrimary),
+                            colorFilter = ColorFilter.tint(GlanceTheme.colors.onSurface),
                             modifier = GlanceModifier.size(24.dp)
                         )
                         Text(
@@ -158,7 +155,7 @@ private fun WidgetContent(
                             style = TextStyle(
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = textPrimary
+                                color = GlanceTheme.colors.onSurface
                             )
                         )
                     }
