@@ -44,5 +44,17 @@ enum class WeatherCondition {
                 else -> UNKNOWN
             }
         }
+
+        fun fromConditionOrIcon(condition: String?, icon: String?): WeatherCondition {
+           return when (condition?.lowercase()) {
+               "fog" -> FOG
+               "rain" -> RAIN
+               "sleet" -> SLEET
+               "snow" -> SNOW
+               "hail" -> HAIL
+               "thunderstorm" -> THUNDERSTORM
+               else -> fromIcon(icon)
+           }
+        }
     }
 }

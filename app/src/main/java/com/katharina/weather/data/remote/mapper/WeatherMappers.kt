@@ -16,7 +16,7 @@ fun CurrentWeatherResponseDto.toCurrentWeather(): CurrentWeather? {
     } catch (_: Exception) {
         Instant.now()
     }
-    val cond = WeatherCondition.fromIcon(entry.icon)
+    val cond = WeatherCondition.fromConditionOrIcon(condition = entry.condition, icon = entry.icon)
     return CurrentWeather(
         timestamp = instant,
         temperature = entry.temperature ?: 0.0,
@@ -40,7 +40,7 @@ fun HourlyWeatherEntryDto.toHourlyForecast(): HourlyForecast {
     } catch (_: Exception) {
         Instant.now()
     }
-    val cond = WeatherCondition.fromIcon(icon)
+    val cond = WeatherCondition.fromConditionOrIcon(condition = condition, icon = icon)
     return HourlyForecast(
         timestamp = instant,
         temperature = temperature,

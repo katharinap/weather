@@ -85,7 +85,7 @@ class DailyForecastsTest {
         assertEquals(WeatherCondition.PARTLY_CLOUDY_DAY, days[3].condition)
         assertEquals(WeatherCondition.RAIN, days[4].condition)
         assertEquals(WeatherCondition.RAIN, days[5].condition)
-        assertEquals(WeatherCondition.CLOUDY, days[6].condition)
+        assertEquals(WeatherCondition.RAIN, days[6].condition)
     }
 
     @Test
