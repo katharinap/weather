@@ -30,6 +30,26 @@ fun getWeatherIconRes(icon: String?): Int {
     }
 }
 
+@DrawableRes
+fun getWeatherTintableIconRes(icon: String?): Int {
+    val normalized = icon?.lowercase()?.replace('_', '-')
+    return when (normalized) {
+        "sunny", "clear-day" -> R.drawable.ic_weather_clear_day
+        "clear-night" -> R.drawable.ic_weather_clear_night
+        "partly-cloudy", "partly-cloudy-day" -> R.drawable.ic_weather_partly_cloudy_day
+        "partly-cloudy-night" -> R.drawable.ic_weather_partly_cloudy_night
+        "cloudy", "overcast" -> R.drawable.ic_weather_cloudy
+        "fog", "foggy" -> R.drawable.ic_weather_fog
+        "wind", "windy" -> R.drawable.ic_weather_wind
+        "rain", "heavy-rain", "light-rain" -> R.drawable.ic_weather_rain
+        "sleet" -> R.drawable.ic_weather_sleet
+        "snow", "heavy-snow", "light-snow" -> R.drawable.ic_weather_snow
+        "hail" -> R.drawable.ic_weather_hail
+        "thunderstorm" -> R.drawable.ic_weather_thunderstorm
+        else -> R.drawable.ic_weather_unknown
+    }
+}
+
 @StringRes
 fun WeatherCondition.toNameStringRes(): Int {
     return when (this) {

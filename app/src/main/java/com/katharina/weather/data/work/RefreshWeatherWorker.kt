@@ -2,10 +2,12 @@ package com.katharina.weather.data.work
 
 import android.content.Context
 import android.util.Log
+import androidx.glance.appwidget.updateAll
 import androidx.hilt.work.HiltWorker
 import androidx.work.*
 import com.katharina.weather.domain.usecase.RefreshResult
 import com.katharina.weather.domain.usecase.RefreshSelectedPlaceUseCase
+import com.katharina.weather.ui.widget.ForecastWidget
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.util.concurrent.TimeUnit
@@ -23,6 +25,13 @@ class RefreshWeatherWorker @AssistedInject constructor(
             "RefreshWeatherWorker",
             "Work finished with result ${useCaseResult.outcome} for place ${useCaseResult.placeKey} (attempt $runAttemptCount)"
         )
+
+        // Trigger widget refresh on successful weather update
+        try {
+            ForecastWidget().updateAll(applicationContext)
+        } catch (e: Exception) {
+            Log.e("RefreshWeatherWorker", "Failed to update Glance widget", e)
+        }
 
         return when (useCaseResult.outcome) {
             RefreshResult.Done, RefreshResult.GiveUp -> Result.success()

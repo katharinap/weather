@@ -44,6 +44,17 @@ class WeatherFormattersTest {
     }
 
     @Test
+    fun testGetWeatherTintableIconRes() {
+        assertEquals(R.drawable.ic_weather_clear_day, getWeatherTintableIconRes("sunny"))
+        assertEquals(R.drawable.ic_weather_clear_day, getWeatherTintableIconRes("clear-day"))
+        assertEquals(R.drawable.ic_weather_clear_night, getWeatherTintableIconRes("clear-night"))
+        assertEquals(R.drawable.ic_weather_cloudy, getWeatherTintableIconRes("cloudy"))
+        assertEquals(R.drawable.ic_weather_rain, getWeatherTintableIconRes("rain"))
+        assertEquals(R.drawable.ic_weather_unknown, getWeatherTintableIconRes("unknown-icon"))
+        assertEquals(R.drawable.ic_weather_unknown, getWeatherTintableIconRes(null))
+    }
+
+    @Test
     fun testEveryWeatherConditionExceptUnknownMapsToDrawableDifferentFromUnknown() {
         val unknownDrawable = getWeatherIconRes("unknown")
         assertEquals(R.drawable.ic_weather_fill_unknown, unknownDrawable)

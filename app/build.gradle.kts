@@ -80,6 +80,10 @@ dependencies {
     // WorkManager
     implementation(libs.androidx.work.runtime.ktx)
 
+    // Glance AppWidget
+    implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.glance.material3)
+
     // Location
     implementation(libs.play.services.location)
     implementation(libs.kotlinx.coroutines.playservices)
