@@ -1,5 +1,6 @@
 package com.katharina.weather.ui.widget
 
+import android.annotation.SuppressLint
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
@@ -16,6 +17,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
+import androidx.glance.color.ColorProvider
 import androidx.glance.layout.*
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
@@ -28,9 +30,13 @@ import com.katharina.weather.domain.model.CURRENT_LOCATION_ID
 import com.katharina.weather.domain.model.HourlyForecast
 import com.katharina.weather.domain.model.Place
 import com.katharina.weather.domain.model.PlaceSelection
+import com.katharina.weather.domain.model.WeatherAlert
+import com.katharina.weather.domain.model.visibleAt
 import com.katharina.weather.domain.repository.PlaceRepository
 import com.katharina.weather.domain.repository.WeatherRepository
+import com.katharina.weather.ui.format.getAlertIconRes
 import com.katharina.weather.ui.format.getWeatherTintableIconRes
+import com.katharina.weather.ui.util.getColor
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -70,13 +76,24 @@ class ForecastWidget : GlanceAppWidget() {
 
         val snapshot = place?.let { weatherRepo.observe(it).first() }
         val forecastList = snapshot?.forecast?.value ?: emptyList()
+        val fetchedAt = snapshot?.forecast?.fetchedAt ?: snapshot?.current?.fetchedAt
+
+        val updatedTimeStr = fetchedAt?.let {
+            DateTimeFormatter.ofPattern("HH:mm")
+                .withZone(ZoneId.of("Europe/Berlin"))
+                .format(it)
+        }
+
         val now = Instant.now()
         val upcomingList = forecastList.upcoming(now, 7)
+        val activeAlerts = snapshot?.alerts?.value?.alerts?.visibleAt(now)?.active ?: emptyList()
 
         provideContent {
             GlanceTheme {
                 WidgetContent(
                     placeName = place?.name ?: "Weather",
+                    updatedTimeStr = updatedTimeStr,
+                    activeAlerts = activeAlerts,
                     hours = upcomingList
                 )
             }
@@ -84,9 +101,12 @@ class ForecastWidget : GlanceAppWidget() {
     }
 }
 
+@SuppressLint("RestrictedApi")
 @Composable
 private fun WidgetContent(
     placeName: String,
+    updatedTimeStr: String?,
+    activeAlerts: List<WeatherAlert>,
     hours: List<HourlyForecast>
 ) {
     Column(
@@ -100,16 +120,47 @@ private fun WidgetContent(
         verticalAlignment = Alignment.Vertical.CenterVertically,
         horizontalAlignment = Alignment.Horizontal.Start
     ) {
-        // Place Name Header (Small & Subtle)
-        Text(
-            text = placeName,
-            style = TextStyle(
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Medium,
-                color = GlanceTheme.colors.onSurfaceVariant
-            ),
-            modifier = GlanceModifier.padding(bottom = 2.dp)
-        )
+        // Header Row: Place Name + Alert Icon (left), Updated Timestamp (right)
+        Row(
+            modifier = GlanceModifier.fillMaxWidth().padding(bottom = 2.dp),
+            verticalAlignment = Alignment.Vertical.CenterVertically
+        ) {
+            Text(
+                text = placeName,
+                style = TextStyle(
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = GlanceTheme.colors.onSurfaceVariant
+                )
+            )
+
+            if (activeAlerts.isNotEmpty()) {
+                val topAlert = activeAlerts.first()
+                val alertColorProvider = ColorProvider(
+                    day = topAlert.severity.getColor(isDark = false),
+                    night = topAlert.severity.getColor(isDark = true)
+                )
+                Spacer(modifier = GlanceModifier.width(4.dp))
+                Image(
+                    provider = ImageProvider(topAlert.getAlertIconRes()),
+                    contentDescription = "Active warning",
+                    colorFilter = ColorFilter.tint(alertColorProvider),
+                    modifier = GlanceModifier.size(13.dp)
+                )
+            }
+
+            Spacer(modifier = GlanceModifier.defaultWeight())
+
+            if (updatedTimeStr != null) {
+                Text(
+                    text = updatedTimeStr,
+                    style = TextStyle(
+                        fontSize = 10.sp,
+                        color = GlanceTheme.colors.onSurfaceVariant
+                    )
+                )
+            }
+        }
 
         // 7-Hour Forecast across Full Width
         if (hours.isEmpty()) {

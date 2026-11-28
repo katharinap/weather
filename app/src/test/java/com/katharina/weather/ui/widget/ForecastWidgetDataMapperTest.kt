@@ -1,8 +1,13 @@
 package com.katharina.weather.ui.widget
 
+import com.katharina.weather.R
 import com.katharina.weather.domain.forecast.upcoming
+import com.katharina.weather.domain.model.AlertSeverity
 import com.katharina.weather.domain.model.HourlyForecast
+import com.katharina.weather.domain.model.WeatherAlert
 import com.katharina.weather.domain.model.WeatherCondition
+import com.katharina.weather.domain.model.visibleAt
+import com.katharina.weather.ui.format.getAlertIconRes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -72,6 +77,36 @@ class ForecastWidgetDataMapperTest {
         assertEquals("19:00", labels[4])
         assertEquals("20:00", labels[5])
         assertEquals("21:00", labels[6])
+    }
+
+    @Test
+    fun testUpdatedTimestampFormatting() {
+        val fetchedAt = Instant.parse("2026-11-02T13:05:00Z")
+        val updatedTimeStr = DateTimeFormatter.ofPattern("HH:mm")
+            .withZone(ZoneId.of("Europe/Berlin"))
+            .format(fetchedAt)
+
+        assertEquals("14:05", updatedTimeStr)
+    }
+
+    @Test
+    fun testActiveAlertDetectionForWidget() {
+        val activeFrostAlert = WeatherAlert(
+            id = "alert-1",
+            eventCode = 22,
+            event = "Frost",
+            headline = "Frost Warning",
+            description = null,
+            instruction = null,
+            severity = AlertSeverity.MINOR,
+            effective = null,
+            onset = now.minusSeconds(100),
+            expires = now.plusSeconds(3600)
+        )
+
+        val visible = listOf(activeFrostAlert).visibleAt(now)
+        assertEquals(1, visible.active.size)
+        assertEquals(R.drawable.ic_alert_frost, visible.active.first().getAlertIconRes())
     }
 
     @Test
