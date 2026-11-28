@@ -44,6 +44,7 @@ import com.katharina.weather.ui.debug.triggerDebugWorker
 import com.katharina.weather.ui.format.formatAlertValidity
 import com.katharina.weather.ui.format.formatObservationTime
 import com.katharina.weather.ui.format.formatRelativeTime
+import com.katharina.weather.ui.format.getAlertIconRes
 import com.katharina.weather.ui.format.getWeatherIconRes
 import com.katharina.weather.ui.format.toNameStringRes
 import com.katharina.weather.ui.home.chart.HourlyChart
@@ -510,6 +511,7 @@ fun AlertBanner(
 ) {
     val isDark = isSystemInDarkTheme()
     val style = alert.severity.getStyle(isDark)
+    val iconRes = alert.getAlertIconRes()
 
     Card(
         modifier = modifier
@@ -546,7 +548,7 @@ fun AlertBanner(
                         modifier = Modifier.weight(1f, fill = false)
                     ) {
                         Icon(
-                            painter = painterResource(id = style.iconRes),
+                            painter = painterResource(id = iconRes),
                             contentDescription = null,
                             tint = style.color,
                             modifier = Modifier.size(20.dp)
@@ -698,7 +700,7 @@ fun DailyRow(day: DailyForecast) {
             text = dayLabel,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.width(72.dp)
+            modifier = Modifier.width(76.dp)
         )
 
         Box(
@@ -714,7 +716,7 @@ fun DailyRow(day: DailyForecast) {
         }
 
         Box(
-            modifier = Modifier.width(88.dp),
+            modifier = Modifier.width(84.dp),
             contentAlignment = Alignment.CenterStart
         ) {
             val prob = day.maxPrecipProbabilityPercent

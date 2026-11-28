@@ -7,15 +7,14 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.katharina.weather.MainActivity
-import com.katharina.weather.R
 import com.katharina.weather.domain.model.Place
 import com.katharina.weather.domain.model.WeatherAlert
 import com.katharina.weather.domain.notification.AlertNotifier
+import com.katharina.weather.ui.format.getAlertIconRes
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.Duration
 import java.time.Instant
@@ -54,9 +53,10 @@ class AlertNotifierImpl @Inject constructor(
 
         val title = "${alert.severity.name.lowercase().replaceFirstChar { it.titlecase() }} weather warning · ${place.name}"
         val text = alert.headline ?: alert.event
+        val iconRes = alert.getAlertIconRes()
 
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_warning)
+            .setSmallIcon(iconRes)
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
@@ -83,7 +83,7 @@ class AlertNotifierImpl @Inject constructor(
     }
 
     fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             val name = "Weather warnings"
             val descriptionText = "Official DWD weather warning notifications"
             val importance = NotificationManager.IMPORTANCE_HIGH

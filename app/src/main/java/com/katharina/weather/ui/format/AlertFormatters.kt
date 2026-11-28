@@ -1,9 +1,37 @@
 package com.katharina.weather.ui.format
 
+import androidx.annotation.DrawableRes
+import com.katharina.weather.R
+import com.katharina.weather.domain.model.WeatherAlert
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+
+@DrawableRes
+fun getAlertIconRes(eventCode: Int?, event: String? = null): Int {
+    if (eventCode != null) {
+        return when (eventCode) {
+            22 -> R.drawable.ic_alert_frost
+            in 70..76 -> R.drawable.ic_alert_ice
+            in 82..87 -> R.drawable.ic_alert_frost
+            in 40..49 -> R.drawable.ic_alert_wind
+            in 51..58 -> R.drawable.ic_alert_wind
+            else -> R.drawable.ic_alert_warning
+        }
+    }
+
+    val normalized = event?.lowercase()?.trim() ?: ""
+    return when {
+        normalized.contains("frost") -> R.drawable.ic_alert_frost
+        normalized.contains("snow") || normalized.contains("ice") || normalized.contains("glätte") || normalized.contains("schnee") -> R.drawable.ic_alert_ice
+        normalized.contains("wind") || normalized.contains("sturm") || normalized.contains("thunderstorm") || normalized.contains("gewitter") || normalized.contains("böen") -> R.drawable.ic_alert_wind
+        else -> R.drawable.ic_alert_warning
+    }
+}
+
+@DrawableRes
+fun WeatherAlert.getAlertIconRes(): Int = getAlertIconRes(eventCode, event)
 
 fun formatAlertValidity(
     onset: Instant?,

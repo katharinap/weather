@@ -1,5 +1,6 @@
 package com.katharina.weather.ui.format
 
+import com.katharina.weather.R
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.Instant
@@ -11,6 +12,24 @@ class AlertFormattersTest {
     private val now = Instant.parse("2026-11-02T12:00:00Z") // Mon 2 Nov 2026 in UTC / 13:00 in Berlin
     private val zone = ZoneId.of("Europe/Berlin")
     private val locale = Locale.US
+
+    @Test
+    fun testGetAlertIconResByEventCode() {
+        assertEquals(R.drawable.ic_alert_frost, getAlertIconRes(22))
+        assertEquals(R.drawable.ic_alert_ice, getAlertIconRes(73))
+        assertEquals(R.drawable.ic_alert_frost, getAlertIconRes(85))
+        assertEquals(R.drawable.ic_alert_wind, getAlertIconRes(42))
+        assertEquals(R.drawable.ic_alert_wind, getAlertIconRes(55))
+        assertEquals(R.drawable.ic_alert_warning, getAlertIconRes(99))
+    }
+
+    @Test
+    fun testGetAlertIconResByEventStringFallback() {
+        assertEquals(R.drawable.ic_alert_frost, getAlertIconRes(null, "Heavy Frost Warning"))
+        assertEquals(R.drawable.ic_alert_ice, getAlertIconRes(null, "Schnee und Glätte"))
+        assertEquals(R.drawable.ic_alert_wind, getAlertIconRes(null, "Sturmböen"))
+        assertEquals(R.drawable.ic_alert_warning, getAlertIconRes(null, "Unknown Event"))
+    }
 
     @Test
     fun testSameDayToday() {

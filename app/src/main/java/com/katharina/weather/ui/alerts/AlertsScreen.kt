@@ -26,6 +26,7 @@ import com.katharina.weather.R
 import com.katharina.weather.domain.model.*
 import com.katharina.weather.ui.format.formatAlertValidity
 import com.katharina.weather.ui.format.formatRelativeTime
+import com.katharina.weather.ui.format.getAlertIconRes
 import com.katharina.weather.ui.theme.WeatherTheme
 import com.katharina.weather.ui.util.getStyle
 import java.time.Instant
@@ -303,6 +304,7 @@ fun AlertsKnownContent(
 fun AlertCard(alert: WeatherAlert, modifier: Modifier = Modifier) {
     val isDark = isSystemInDarkTheme()
     val style = alert.severity.getStyle(isDark)
+    val iconRes = alert.getAlertIconRes()
     var expanded by remember { mutableStateOf(false) }
 
     Card(
@@ -340,7 +342,7 @@ fun AlertCard(alert: WeatherAlert, modifier: Modifier = Modifier) {
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Icon(
-                                painter = painterResource(id = style.iconRes),
+                                painter = painterResource(id = iconRes),
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
                                 tint = style.onContainerColor
