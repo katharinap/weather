@@ -125,15 +125,6 @@ private fun WidgetContent(
             modifier = GlanceModifier.fillMaxWidth().padding(bottom = 2.dp),
             verticalAlignment = Alignment.Vertical.CenterVertically
         ) {
-            Text(
-                text = placeName,
-                style = TextStyle(
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = GlanceTheme.colors.onSurfaceVariant
-                )
-            )
-
             if (activeAlerts.isNotEmpty()) {
                 val topAlert = activeAlerts.first()
                 val alertColorProvider = ColorProvider(
@@ -145,9 +136,19 @@ private fun WidgetContent(
                     provider = ImageProvider(topAlert.getAlertIconRes()),
                     contentDescription = "Active warning",
                     colorFilter = ColorFilter.tint(alertColorProvider),
-                    modifier = GlanceModifier.size(13.dp)
+                    modifier = GlanceModifier.size(19.dp)
                 )
+                Spacer(modifier = GlanceModifier.width(4.dp))
             }
+
+            Text(
+                text = placeName,
+                style = TextStyle(
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = GlanceTheme.colors.onSurfaceVariant
+                )
+            )
 
             Spacer(modifier = GlanceModifier.defaultWeight())
 
