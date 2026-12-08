@@ -182,7 +182,7 @@ private fun WidgetContent(
                         .withZone(ZoneId.of("Europe/Berlin"))
                         .format(hour.timestamp)
                     val tempLabel = hour.temperature?.let { "${it.toInt()}°" } ?: "–"
-                    val iconRes = getWeatherTintableIconRes(hour.icon)
+                    val iconRes = getWeatherTintableIconRes(hour.condition.name)
 
                     Column(
                         horizontalAlignment = Alignment.Horizontal.CenterHorizontally,

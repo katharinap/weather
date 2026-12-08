@@ -640,7 +640,7 @@ fun HourlyItem(item: HourlyForecast, isFirst: Boolean) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Image(
-            painter = painterResource(id = getWeatherIconRes(item.icon)),
+            painter = painterResource(id = getWeatherIconRes(item.condition.name)),
             contentDescription = null,
             contentScale = ContentScale.Fit,
             modifier = Modifier.size(46.dp)
